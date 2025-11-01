@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon v1</title>
+    <style>
+        #tipoElectrico {
+            background-color: yellow;
+        }
+        #tipoFuego {
+            background-color: red;
+            color: white;
+        }
+        #tipoAgua {
+            background-color: blue;
+            color: white;
+        }
+        #tipoPlanta {
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pokemon filtro v1</h1>
+    <p>Presiona el botón para filtrar por tipo</p>
+    <button id="tipoElectrico" onclick="mostrarPorTipo('electrico')">Electrico</button><button id="tipoFuego" onclick="mostrarPorTipo('fuego')">Fuego</button><button id="tipoAgua" onclick="mostrarPorTipo('agua')">Agua</button><button id="tipoPlanta" onclick="mostrarPorTipo('planta')">Planta</button><button onclick="limpiar()">Limpiar</button>
+    <div id="contenedor"></div>
+    
+    <script>
+        let pokemones = [
+            { nombre: "Pikachu", tipo: "electrico", img:"img/pikachu.png" },
+            { nombre: "Charmander", tipo: "fuego", img:"img/charmander.png" },
+            { nombre: "Squirtle", tipo: "agua", img:"img/squirtle.png" },
+            { nombre: "Bulbasaur", tipo: "planta", img:"img/bulbasaur.png" },
+            { nombre: "Vulpix", tipo: "fuego", img:"img/vulpix.png" },
+            { nombre: "Jolteon", tipo: "electrico", img:"img/jolteon.png" },
+            { nombre: "Vaporeon", tipo: "agua", img:"img/vaporeon.png" },
+            { nombre: "Oddish", tipo: "planta", img:"img/oddish.png" },
+            { nombre: "Psyduck", tipo: "agua", img:"img/psyduck.png" },
+            { nombre: "Elektabuzz", tipo: "electrico", img:"img/elektabuzz.png" },
+            { nombre: "Flareon", tipo: "fuego", img:"img/flareon.png" },
+            { nombre: "Leafeon", tipo: "planta", img:"img/leafeon.png" }
+        ]
+        
+        
+        function filtrarPorTipo(tipo) {
+            let filtrados = []; 
+
+            for (var i = 0; i < pokemones.length; i++) {
+                if (pokemones[i].tipo === tipo) {
+                 filtrados.push(pokemones[i]);
+                }
+         }
+
+    return filtrados;
+}
+
+    function mostrarPorTipo(tipo) {
+    let listaFiltrada = filtrarPorTipo(tipo); 
+    let contenedor = document.getElementById("contenedor"); 
+    contenedor.innerHTML = ""; 
+
+    let contenidoHTML = ""; 
+
+    for (var i = 0; i < listaFiltrada.length; i++) { 
+        contenidoHTML += "<div>"; 
+        contenidoHTML += "<h3>" + listaFiltrada[i].nombre + "</h3>"; 
+        contenidoHTML += "<img src='" + listaFiltrada[i].img + "' width='100'>"; 
+        contenidoHTML += "</div>"; 
+    }
+
+    contenedor.innerHTML = contenidoHTML
+}
+    function limpiar() {
+    let contenedor = document.getElementById("contenedor");
+    contenedor.innerHTML = "";
+    }
+    </script>
+</body>
+</html>
